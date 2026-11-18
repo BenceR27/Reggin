@@ -7,6 +7,12 @@ export function NavActions() {
   const { user } = useAuth();
   return (
     <div className="flex items-center gap-3">
+      <Link
+        to="/auto-eladas"
+        className="text-sm font-semibold text-white bg-[var(--primary-btn)] px-4 py-2 rounded-lg hover:bg-[var(--primary-btn-hover)] transition-colors no-underline"
+      >
+        Autó eladása
+      </Link>
       <ThemeMenu />
       {user ? (
         <UserMenu />
@@ -21,12 +27,6 @@ export function NavActions() {
         Bejelentkezés
       </Link>
       )}
-      <Link
-        to="/auto-eladas"
-        className="text-sm font-semibold text-white bg-[var(--primary-btn)] px-4 py-2 rounded-lg hover:bg-[var(--primary-btn-hover)] transition-colors no-underline"
-      >
-        Autó eladása
-      </Link>
     </div>
   );
 }
