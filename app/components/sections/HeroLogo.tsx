@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
 import { animate, motion, type MotionStyle, useMotionValue, useScroll, useTransform } from "framer-motion";
-import { logoProgress } from "../nav/logoProgress";
+import { logoProgress, menuOpen } from "../nav/logoProgress";
 
 const LOGO_SRC = "/regginlogo_nobg.webp";
 const SPLIT = "31.25%";
@@ -161,7 +161,7 @@ export function HeroLogo({ anchorRef }: { anchorRef: RefObject<HTMLElement | nul
   const x = useTransform(progress, (p) => geo.startX + (geo.endX - geo.startX) * easeX(p));
   const y = useTransform(progress, (p) => geo.startY + (geo.endY - geo.startY) * easeY(p));
   const scale = useTransform(progress, (p) => 1 + (1 / geo.startScale - 1) * easeY(p));
-  const opacity = useTransform(progress, (p) => (p >= 0.995 ? 0 : 1));
+  const opacity = useTransform([progress, menuOpen], ([p, open]: number[]) => (open > 0 || p >= 0.995 ? 0 : 1));
   const backdropOpacity = useTransform(progress, [0.55, 0.95], [0, 1]);
   const whiteOpacity = useTransform(progress, [0.45, 0.9], [1, 0]);
   const navyOpacity = useTransform(progress, [0.45, 0.9], [0, 1]);

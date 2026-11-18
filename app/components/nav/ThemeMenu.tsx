@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Popover } from "./Popover";
 import {
   GROUPS,
   applyCustomTheme,
@@ -34,7 +35,8 @@ export function ThemeMenu() {
   const [mode, setModeState] = useState<Mode>("dark");
   const [colors, setColors] = useState<Record<string, string>>({});
   const [customized, setCustomized] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
 
   const refresh = () => {
     setModeState(currentMode());
@@ -48,25 +50,13 @@ export function ThemeMenu() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    refresh();
-    const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onClick);
-      document.removeEventListener("keydown", onKey);
-    };
+    if (open) refresh();
   }, [open]);
 
   return (
-    <div ref={ref} className="relative">
+    <>
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
@@ -85,11 +75,7 @@ export function ThemeMenu() {
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-label="Téma és színek"
-          className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-3rem)] z-50 bg-[var(--surface)] text-[var(--text-dark)] border border-[var(--border-color)] rounded-xl p-4 shadow-[var(--shadow-panel)]"
-        >
+        <Popover anchorRef={buttonRef} onClose={close} label="Téma és színek">
           <div
             role="radiogroup"
             aria-label="Téma"
@@ -155,8 +141,8 @@ export function ThemeMenu() {
               </li>
             ))}
           </ul>
-        </div>
+        </Popover>
       )}
-    </div>
+    </>
   );
 }

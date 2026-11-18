@@ -1,23 +1,15 @@
 import { Link } from "react-router";
 import { ThemeMenu } from "./ThemeMenu";
+import { UserMenu } from "./UserMenu";
 import { useAuth } from "../../lib/auth";
 
 export function NavActions() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   return (
     <div className="flex items-center gap-3">
       <ThemeMenu />
       {user ? (
-        <div className="flex items-center gap-2 text-sm font-medium text-white/80">
-          <span className="hidden sm:inline">{user.displayName}</span>
-          <button
-            type="button"
-            onClick={() => logout()}
-            className="border border-white/20 px-4 py-2 rounded-lg hover:text-white hover:border-white/40 transition-colors cursor-pointer"
-          >
-            Kilépés
-          </button>
-        </div>
+        <UserMenu />
       ) : (
       <Link
         to="/belepes"

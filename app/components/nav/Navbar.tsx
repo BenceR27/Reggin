@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { NavLogo } from "./NavLogo";
 import { NavLink } from "./NavLink";
 import { NavActions } from "./NavActions";
+import { menuOpen } from "./logoProgress";
 
 const NAV_LINKS = [
   { label: "Főoldal",   to: "/" },
@@ -58,6 +59,10 @@ export function Navbar() {
     if (to.startsWith("/#")) return pathname === "/" && activeSection === to.slice(2);
     return undefined;
   };
+  useEffect(() => {
+    menuOpen.set(mobileOpen ? 1 : 0);
+    return () => menuOpen.set(0);
+  }, [mobileOpen]);
   const [animateIn] = useState(() => !introPlayed);
   if (typeof window !== "undefined") introPlayed = true;
 
