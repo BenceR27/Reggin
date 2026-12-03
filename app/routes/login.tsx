@@ -105,6 +105,7 @@ export default function Login() {
                 }
               }}
             />
+            <GitHubButton />
           </div>}
         </div>
       </section>
