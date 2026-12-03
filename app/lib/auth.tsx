@@ -9,6 +9,7 @@ interface AuthContextValue {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   googleLogin: (accessToken: string) => Promise<void>;
+  githubLogin: (code: string, redirectUri: string) => Promise<void>;
   register: (email: string, password: string, displayName: string) => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -72,6 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       login: async (email, password) => startSession(await api.login(email, password)),
       googleLogin: async (accessToken) => startSession(await api.googleLogin(accessToken)),
+      githubLogin: async (code, redirectUri) => startSession(await api.githubLogin(code, redirectUri)),
       register: async (email, password, name) => startSession(await api.register(email, password, name)),
       logout: async () => {
         setSession(null);

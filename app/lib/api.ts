@@ -66,6 +66,9 @@ export function refresh(): Promise<AuthTokens> {
 
 export const googleLogin = (accessToken: string) => post<AuthTokens>("/auth/google", { accessToken });
 
+export const githubLogin = (code: string, redirectUri: string) =>
+  post<AuthTokens>("/auth/github", { code, redirectUri });
+
 export const logout = () => post<void>("/auth/logout");
 export async function fetchMe(accessToken: string): Promise<AuthUser | null> {
   const res = await fetch(`${API_URL}/auth/me`, { headers: { Authorization: `Bearer ${accessToken}` } });

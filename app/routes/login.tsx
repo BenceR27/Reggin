@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { GoogleButton, googleEnabled } from "../components/GoogleButton";
+import { GitHubButton, githubEnabled } from "../components/GitHubButton";
 import { Navigate, useNavigate } from "react-router";
 import type { Route } from "./+types/login";
 import { Page } from "../components/layout";
@@ -91,7 +92,7 @@ export default function Login() {
               {mode === "login" ? "Még nincs fiókod? Regisztrálj" : "Van már fiókod? Jelentkezz be"}
             </button>
           </form>
-          {googleEnabled && <div className="mt-6 flex flex-col items-center gap-3">
+          {(googleEnabled || githubEnabled) && <div className="mt-6 flex flex-col items-center gap-3">
             <span className="text-xs text-[var(--text-dark)] opacity-60">vagy</span>
             <GoogleButton
               onToken={async (accessToken) => {
