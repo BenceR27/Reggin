@@ -100,7 +100,7 @@ export default function Login() {
                   await googleLogin(credential);
                   navigate("/");
                 } catch (err) {
-                  setError(err instanceof Error ? err.message : "Hiba történt, próbáld újra.");
+                  setError(err instanceof Error ? err.message : "Hiba tÃ¶rtÃ©nt, prÃ³bÃ¡ld Ãºjra.");
                 }
               }}
             />
