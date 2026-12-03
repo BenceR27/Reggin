@@ -64,7 +64,7 @@ export function refresh(): Promise<AuthTokens> {
   return refreshing;
 }
 
-export const googleLogin = (credential: string) => post<AuthTokens>("/auth/google", { credential });
+export const googleLogin = (accessToken: string) => post<AuthTokens>("/auth/google", { accessToken });
 
 export const logout = () => post<void>("/auth/logout");
 export async function fetchMe(accessToken: string): Promise<AuthUser | null> {

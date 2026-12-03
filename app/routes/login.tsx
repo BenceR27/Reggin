@@ -94,10 +94,10 @@ export default function Login() {
           {googleEnabled && <div className="mt-6 flex flex-col items-center gap-3">
             <span className="text-xs text-[var(--text-dark)] opacity-60">vagy</span>
             <GoogleButton
-              onCredential={async (credential) => {
+              onToken={async (accessToken) => {
                 setError("");
                 try {
-                  await googleLogin(credential);
+                  await googleLogin(accessToken);
                   navigate("/");
                 } catch (err) {
                   setError(err instanceof Error ? err.message : "Hiba történt, próbáld újra.");
