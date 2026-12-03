@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { GoogleButton, googleEnabled } from "../components/GoogleButton";
 import { Navigate, useNavigate } from "react-router";
 import type { Route } from "./+types/login";
 import { Page } from "../components/layout";
@@ -12,7 +13,7 @@ const inputCls =
   "w-full border border-[var(--border-input)] rounded-lg px-3 py-2.5 text-sm text-[var(--text-dark)] bg-[var(--bg-light)] outline-none focus:border-[var(--primary)] transition-colors";
 
 export default function Login() {
-  const { user, loading, login, register } = useAuth();
+  const { user, loading, login, register, googleLogin } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
@@ -90,6 +91,20 @@ export default function Login() {
               {mode === "login" ? "M√©g nincs fi√≥kod? Regisztr√°lj" : "Van m√°r fi√≥kod? Jelentkezz be"}
             </button>
           </form>
+          {googleEnabled && <div className="mt-6 flex flex-col items-center gap-3">
+            <span className="text-xs text-[var(--text-dark)] opacity-60">vagy</span>
+            <GoogleButton
+              onCredential={async (credential) => {
+                setError("");
+                try {
+                  await googleLogin(credential);
+                  navigate("/");
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : "Hiba tˆrtÈnt, prÛb·ld ˙jra.");
+                }
+              }}
+            />
+          </div>}
         </div>
       </section>
     </Page>
