@@ -1,12 +1,7 @@
-import type { Ref } from "react";
-import { Link } from "react-router";
-import { motion, type Variants } from "framer-motion";
-import type { Car } from "./carsData";
-import { BrandLogo } from "./BrandLogo";
 
-interface FeaturedCarsSectionProps {
-  cars: Car[];
-}
+import { Link } from "react-router";
+import { motion,} from "framer-motion";
+import { BrandLogo } from "./BrandLogo";
 
 function IconCalendar() {
   return (
@@ -32,7 +27,7 @@ function IconFuel() {
   );
 }
 
-const cardVariants: Variants = {
+const cardVariants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { duration: 0.22, ease: "easeOut" } },
   exit: { opacity: 0, transition: { duration: 0.12, ease: "easeOut" } },
@@ -42,10 +37,6 @@ export function CarCard({
   car,
   reveal = false,
   ref,
-}: {
-  car: Car;
-  reveal?: boolean;
-  ref?: Ref<HTMLDivElement>;
 }) {
   const motionProps = reveal
     ? {
@@ -55,8 +46,8 @@ export function CarCard({
         viewport: { once: true, margin: "0px 0px -60px 0px" },
       }
     : {
-        layout: "position" as const,
-        transition: { layout: { duration: 0.2, ease: "easeOut" as const } },
+        layout: "position",
+        transition: { layout: { duration: 0.2, ease: "easeOut" } },
         variants: cardVariants,
         initial: "hidden",
         animate: "show",
@@ -109,7 +100,7 @@ export function CarCard({
   );
 }
 
-export function FeaturedCarsSection({ cars }: FeaturedCarsSectionProps) {
+export function FeaturedCarsSection({ cars }) {
   return (
     <section id="autok" className="relative z-20 py-20 bg-[var(--bg-light)]">
       <div className="max-w-[1280px] mx-auto px-6">

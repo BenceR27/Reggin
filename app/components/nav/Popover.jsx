@@ -1,4 +1,4 @@
-import { useLayoutEffect, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useLayoutEffect, useEffect, useRef, useState,} from "react";
 import { createPortal } from "react-dom";
 
 /**
@@ -11,15 +11,9 @@ export function Popover({
   label,
   width = 288,
   children,
-}: {
-  anchorRef: RefObject<HTMLElement | null>;
-  onClose: () => void;
-  label: string;
-  width?: number;
-  children: ReactNode;
 }) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null);
+  const panelRef = useRef(null);
+  const [pos, setPos] = useState(null);
 
   useLayoutEffect(() => {
     const place = () => {
@@ -35,12 +29,12 @@ export function Popover({
   }, [anchorRef, width]);
 
   useEffect(() => {
-    const onMouseDown = (e: MouseEvent) => {
-      const target = e.target as Node;
+    const onMouseDown = (e) => {
+      const target = e.target;
       if (panelRef.current?.contains(target) || anchorRef.current?.contains(target)) return;
       onClose();
     };
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("mousedown", onMouseDown);

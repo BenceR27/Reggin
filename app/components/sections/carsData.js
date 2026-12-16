@@ -1,20 +1,6 @@
-export type FuelType = "Dízel" | "Benzin" | "Hibrid" | "Elektromos";
-export type BadgeColor = "green" | "navy" | "orange";
 
-export interface Car {
-  id: number;
-  image: string;
-  badge?: { text: string; color: BadgeColor };
-  brand: string;
-  model: string;
-  year: number;
-  km: string;
-  fuel: FuelType;
-  priceLabel: string;
-  priceM: number;
-}
 
-export const CARS: Car[] = [
+export const CARS = [
   {
     id: 1,
     image: "https://images.unsplash.com/photo-1760713164476-7eb5063b3d07?w=600&h=400&fit=crop&auto=format",
@@ -101,7 +87,7 @@ export const FUELS = ["Minden", "Benzin", "Dízel", "Hibrid", "Elektromos"];
 export const PRICE_MIN = 0;
 export const PRICE_MAX = 20;
 
-export function matchesPrice(priceM: number, range: string): boolean {
+export function matchesPrice(priceM, range) {
   if (range === "Minden") return true;
   if (range === "5M alatt") return priceM < 5;
   if (range === "5–10M Ft") return priceM >= 5 && priceM < 10;
@@ -110,19 +96,7 @@ export function matchesPrice(priceM: number, range: string): boolean {
   return true;
 }
 
-export interface CarDto {
-  id: number;
-  image: string;
-  badge: { text: string; color: BadgeColor } | null;
-  brand: string;
-  model: string;
-  year: number;
-  km: number;
-  fuel: FuelType;
-  priceHuf: number;
-}
-
-export function toCar(dto: CarDto): Car {
+export function toCar(dto) {
   const priceM = dto.priceHuf / 1_000_000;
   return {
     id: dto.id,

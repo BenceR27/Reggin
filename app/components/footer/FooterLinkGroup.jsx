@@ -1,14 +1,6 @@
-interface FooterItem {
-  label: string;
-  href?: string;
-}
 
-interface FooterLinkGroupProps {
-  title: string;
-  items: FooterItem[];
-}
 
-export function FooterLinkGroup({ title, items }: FooterLinkGroupProps) {
+export function FooterLinkGroup({ title, items }) {
   return (
     <div>
       <p className="text-white text-sm font-bold mb-4">{title}</p>

@@ -9,10 +9,9 @@ import {
   resetTheme,
   setMode,
   setThemeColor,
-  type Mode,
 } from "../../lib/theme";
 
-const MODES: { mode: Mode; label: string; icon: React.ReactNode }[] = [
+const MODES = [
   {
     mode: "light",
     label: "Világos",
@@ -32,10 +31,10 @@ const MODES: { mode: Mode; label: string; icon: React.ReactNode }[] = [
 
 export function ThemeMenu() {
   const [open, setOpen] = useState(false);
-  const [mode, setModeState] = useState<Mode>("dark");
-  const [colors, setColors] = useState<Record<string, string>>({});
+  const [mode, setModeState] = useState("dark");
+  const [colors, setColors] = useState({});
   const [customized, setCustomized] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef(null);
   const close = useCallback(() => setOpen(false), []);
 
   const refresh = () => {

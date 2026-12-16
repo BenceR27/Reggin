@@ -1,54 +1,39 @@
-// Custom colour themes: visitors can change a handful of colours, each of which drives several CSS variables.
-// Choices are saved per base theme (light / dark) in localStorage. The resolved variables are saved too, so a tiny
-// inline script in root.tsx can apply them before the page paints.
 
-export type Mode = "light" | "dark";
 
 const COLORS_KEY = "theme-colors";
 const VARS_KEY = "theme-vars";
 
-type Rgb = [number, number, number];
-
-function parseHex(hex: string): Rgb {
+function parseHex(hex) {
   let h = hex.replace("#", "").trim();
   if (h.length === 3) h = h.split("").map((c) => c + c).join("");
   const n = parseInt(h, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function toHex([r, g, b]: Rgb): string {
+function toHex([r, g, b]) {
   return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 }
 
-function mix(a: string, b: string, t: number): string {
+function mix(a, b, t) {
   const x = parseHex(a);
   const y = parseHex(b);
-  return toHex([0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * t) as Rgb);
+  return toHex([0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * t));
 }
 
-const darken = (c: string, t: number) => mix(c, "#000000", t);
-const lighten = (c: string, t: number) => mix(c, "#ffffff", t);
+const darken = (c, t) => mix(c, "#000000", t);
+const lighten = (c, t) => mix(c, "#ffffff", t);
 
-function isLight(c: string): boolean {
+function isLight(c) {
   const [r, g, b] = parseHex(c);
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
 }
 
-const rgba = (c: string, a: number) => {
+const rgba = (c, a) => {
   const [r, g, b] = parseHex(c);
   return `rgba(${r}, ${g}, ${b}, ${a})`;
 };
 
-export interface ThemeGroup {
-  key: string;
-  label: string;
-  /** A variable whose current value is shown in the colour picker. */
-  probe: string;
-  /** All CSS variables that follow this colour. */
-  build: (color: string) => Record<string, string>;
-}
-
-export const GROUPS: ThemeGroup[] = [
+export const GROUPS = [
   {
     key: "accent",
     label: "Kiemelő szín",
@@ -124,12 +109,12 @@ export const GROUPS: ThemeGroup[] = [
 
 const MANAGED_VARS = [...new Set(GROUPS.flatMap((g) => Object.keys(g.build("#000000"))))];
 
-export function currentMode(): Mode {
+export function currentMode() {
   return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
 }
 
 /** Switches between the light and dark base theme and applies the colours saved for it. */
-export function setMode(mode: Mode) {
+export function setMode(mode) {
   const root = document.documentElement;
   if (mode === "light") root.setAttribute("data-theme", "light");
   else root.removeAttribute("data-theme");
@@ -139,15 +124,15 @@ export function setMode(mode: Mode) {
   applyCustomTheme();
 }
 
-function read<T>(key: string): Record<Mode, T> {
+function read(key) {
   try {
     return JSON.parse(localStorage.getItem(key) ?? "{}");
   } catch {
-    return {} as Record<Mode, T>;
+    return {};
   }
 }
 
-function write(key: string, value: unknown) {
+function write(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {}
@@ -157,14 +142,14 @@ function write(key: string, value: unknown) {
 export function applyCustomTheme() {
   const root = document.documentElement;
   for (const v of MANAGED_VARS) root.style.removeProperty(v);
-  const vars = read<Record<string, string>>(VARS_KEY)[currentMode()];
+  const vars = read(VARS_KEY)[currentMode()];
   if (vars) for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
 }
 
 /** The colour currently in effect for each group, as #rrggbb. */
-export function currentColors(): Record<string, string> {
+export function currentColors() {
   const style = getComputedStyle(document.documentElement);
-  const out: Record<string, string> = {};
+  const out = {};
   for (const g of GROUPS) {
     const raw = style.getPropertyValue(g.probe).trim();
     out[g.key] = /^#[0-9a-f]{3,6}$/i.test(raw) ? toHex(parseHex(raw)) : "#000000";
@@ -172,12 +157,12 @@ export function currentColors(): Record<string, string> {
   return out;
 }
 
-export function setThemeColor(groupKey: string, color: string) {
+export function setThemeColor(groupKey, color) {
   const group = GROUPS.find((g) => g.key === groupKey);
   if (!group) return;
   const mode = currentMode();
-  const colors = read<Record<string, string>>(COLORS_KEY);
-  const vars = read<Record<string, string>>(VARS_KEY);
+  const colors = read(COLORS_KEY);
+  const vars = read(VARS_KEY);
   colors[mode] = { ...colors[mode], [groupKey]: color };
   vars[mode] = { ...vars[mode], ...group.build(color) };
   write(COLORS_KEY, colors);
@@ -187,8 +172,8 @@ export function setThemeColor(groupKey: string, color: string) {
 
 export function resetTheme() {
   const mode = currentMode();
-  const colors = read<Record<string, string>>(COLORS_KEY);
-  const vars = read<Record<string, string>>(VARS_KEY);
+  const colors = read(COLORS_KEY);
+  const vars = read(VARS_KEY);
   delete colors[mode];
   delete vars[mode];
   write(COLORS_KEY, colors);
@@ -196,6 +181,6 @@ export function resetTheme() {
   applyCustomTheme();
 }
 
-export function hasCustomColors(): boolean {
-  return Object.keys(read<Record<string, string>>(COLORS_KEY)[currentMode()] ?? {}).length > 0;
+export function hasCustomColors() {
+  return Object.keys(read(COLORS_KEY)[currentMode()] ?? {}).length > 0;
 }

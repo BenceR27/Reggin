@@ -9,18 +9,13 @@ export function PriceFilter({
   max,
   onChange,
   compact,
-}: {
-  min: number;
-  max: number;
-  onChange: (min: number, max: number) => void;
-  compact?: boolean;
 }) {
   const [minText, setMinText] = useState(String(min));
   const [maxText, setMaxText] = useState(String(max));
   useEffect(() => setMinText(String(min)), [min]);
   useEffect(() => setMaxText(String(max)), [max]);
 
-  const clamp = (n: number) => Math.min(PRICE_MAX, Math.max(PRICE_MIN, n));
+  const clamp = (n) => Math.min(PRICE_MAX, Math.max(PRICE_MIN, n));
   const commitMin = () => {
     const n = Number(minText.replace(",", "."));
     const v = minText.trim() === "" || Number.isNaN(n) ? PRICE_MIN : clamp(n);

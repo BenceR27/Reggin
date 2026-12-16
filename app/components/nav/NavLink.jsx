@@ -1,12 +1,6 @@
 import { NavLink as RouterNavLink } from "react-router";
 
-interface NavLinkProps {
-  to: string;
-  children: React.ReactNode;
-  active?: boolean;
-}
-
-export function NavLink({ to, children, active }: NavLinkProps) {
+export function NavLink({ to, children, active }) {
   const base = "text-sm font-medium transition-colors duration-200 no-underline";
 
   if (active !== undefined) {

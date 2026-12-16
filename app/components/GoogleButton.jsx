@@ -1,31 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
-const CLIENT_ID: string | undefined = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 export const googleEnabled = Boolean(CLIENT_ID);
 const SCRIPT_SRC = "https://accounts.google.com/gsi/client";
-
-interface TokenClient {
-  requestAccessToken(overrides?: { prompt?: string }): void;
-}
-declare global {
-  interface Window {
-    google?: {
-      accounts: {
-        oauth2: {
-          initTokenClient(config: {
-            client_id: string;
-            scope: string;
-            callback: (r: { access_token?: string; error?: string }) => void;
-            error_callback?: (e: { type: string }) => void;
-          }): TokenClient;
-        };
-      };
-    };
-  }
-}
-
-let scriptPromise: Promise<void> | null = null;
-function loadScript(): Promise<void> {
+let scriptPromise = null;
+function loadScript() {
   if (window.google) return Promise.resolve();
   scriptPromise ??= new Promise((resolve, reject) => {
     const s = document.createElement("script");
@@ -51,8 +30,8 @@ const GoogleLogo = () => (
 );
 
 /** Dark "Google" sign-in button. Opens Google's account chooser and hands the access token to the caller. */
-export function GoogleButton({ onToken }: { onToken: (accessToken: string) => void }) {
-  const client = useRef<TokenClient | null>(null);
+export function GoogleButton({ onToken }) {
+  const client = useRef(null);
   const callback = useRef(onToken);
   callback.current = onToken;
   const [ready, setReady] = useState(false);

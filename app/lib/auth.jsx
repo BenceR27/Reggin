@@ -1,27 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import * as api from "./api";
-import type { AuthTokens, AuthUser } from "./api";
 
-interface AuthContextValue {
-  user: AuthUser | null;
-  /** Short-lived access token. Only kept in memory, never in storage. */
-  accessToken: string | null;
-  loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  googleLogin: (accessToken: string) => Promise<void>;
-  githubLogin: (code: string, redirectUri: string) => Promise<void>;
-  register: (email: string, password: string, displayName: string) => Promise<void>;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
+const AuthContext = createContext(null);
 
 // Renew the access token a bit before it expires.
 const RENEW_MARGIN_MS = 30_000;
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [session, setSession] = useState<AuthTokens | null>(null);
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // On page load the access token is gone, so ask the API for a new one using the refresh cookie.
@@ -61,12 +48,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(timer);
   }, [session]);
 
-  const startSession = useCallback(async (tokens: AuthTokens) => {
+  const startSession = useCallback(async (tokens) => {
     setUser(await api.fetchMe(tokens.accessToken));
     setSession(tokens);
   }, []);
 
-  const value = useMemo<AuthContextValue>(
+  const value = useMemo(
     () => ({
       user,
       accessToken: session?.accessToken ?? null,

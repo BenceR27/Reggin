@@ -1,4 +1,4 @@
-const CLIENT_ID: string | undefined = import.meta.env.VITE_GITHUB_CLIENT_ID;
+const CLIENT_ID = import.meta.env.VITE_GITHUB_CLIENT_ID;
 export const githubEnabled = Boolean(CLIENT_ID);
 
 export const GITHUB_STATE_KEY = "reggin_github_state";

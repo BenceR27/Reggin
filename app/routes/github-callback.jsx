@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import type { Route } from "./+types/github-callback";
 import { Page } from "../components/layout";
 import { useAuth } from "../lib/auth";
 import { GITHUB_STATE_KEY, githubRedirectUri } from "../components/GitHubButton";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({}) {
   return [{ title: "GitHub belépés - Reggin" }];
 }
 
 // A GitHub code can only be used once, so share the request between React StrictMode's double effect.
-let pending: { code: string; promise: Promise<void> } | null = null;
+let pending = null;
 
 export default function GitHubCallback() {
   const { githubLogin } = useAuth();
@@ -21,7 +20,7 @@ export default function GitHubCallback() {
   useEffect(() => {
     const code = params.get("code");
     const state = params.get("state");
-    let expected: string | null = null;
+    let expected = null;
     try {
       expected = sessionStorage.getItem(GITHUB_STATE_KEY);
     } catch {}

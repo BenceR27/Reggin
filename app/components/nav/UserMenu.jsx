@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { Popover } from "./Popover";
 import { useAuth } from "../../lib/auth";
 
-function initials(name: string) {
+function initials(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   return ((parts[0]?.[0] ?? "?") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
@@ -11,7 +11,7 @@ function initials(name: string) {
 export function UserMenu() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef(null);
   const close = useCallback(() => setOpen(false), []);
   if (!user) return null;
 

@@ -2,11 +2,10 @@ import { useState } from "react";
 import { GoogleButton, googleEnabled } from "../components/GoogleButton";
 import { GitHubButton, githubEnabled } from "../components/GitHubButton";
 import { Navigate, useNavigate } from "react-router";
-import type { Route } from "./+types/login";
 import { Page } from "../components/layout";
 import { useAuth } from "../lib/auth";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({}) {
   return [{ title: "Belépés - Reggin" }];
 }
 
@@ -16,7 +15,7 @@ const inputCls =
 export default function Login() {
   const { user, loading, login, register, googleLogin } = useAuth();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"login" | "register">("login");
+  const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -25,7 +24,7 @@ export default function Login() {
 
   if (!loading && user) return <Navigate to="/" replace />;
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e) => {
     e.preventDefault();
     setError("");
     setBusy(true);

@@ -14,7 +14,7 @@ export function HeroSection() {
   const [fuel, setFuel] = useState(ALL_FUELS);
   const [minPrice, setMinPrice] = useState(PRICE_MIN);
   const [maxPrice, setMaxPrice] = useState(PRICE_MAX);
-  const submit = (e: React.FormEvent) => {
+  const submit = (e) => {
     e.preventDefault();
     const params = new URLSearchParams();
     if (brand !== ALL_BRANDS) params.set("brand", brand);
@@ -24,8 +24,8 @@ export function HeroSection() {
     const qs = params.toString();
     navigate(qs ? `/cars?${qs}` : "/cars");
   };
-  const sectionRef = useRef<HTMLElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const sectionRef = useRef(null);
+  const imgRef = useRef(null);
   const [imgReady, setImgReady] = useState(false);
   useEffect(() => {
     if (imgRef.current?.complete) setImgReady(true);

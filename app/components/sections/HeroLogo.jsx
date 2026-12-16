@@ -1,5 +1,5 @@
-import { useEffect, useState, type RefObject } from "react";
-import { animate, motion, type MotionStyle, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState,} from "react";
+import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { logoProgress, menuOpen } from "../nav/logoProgress";
 
 const LOGO_SRC = "/regginlogo_nobg.webp";
@@ -8,32 +8,17 @@ const NAV_HEIGHT = 64;
 const SCROLL_THRESHOLD = 40;
 const INTRO_DURATION = 1500;
 
-const smooth = (p: number) => p * p * (3 - 2 * p);
-const easeY = (p: number) => 0.5 * p + 0.5 * smooth(p);
-const easeX = (p: number) => 0.4 * p + 0.6 * Math.pow(smooth(p), 1.25);
+const smooth = (p) => p * p * (3 - 2 * p);
+const easeY = (p) => 0.5 * p + 0.5 * smooth(p);
+const easeX = (p) => 0.4 * p + 0.6 * Math.pow(smooth(p), 1.25);
 
-interface Geo {
-  startX: number;
-  startY: number;
-  endX: number;
-  endY: number;
-  startScale: number;
-  width: number;
-  height: number;
-}
-
-const EMPTY_GEO: Geo = { startX: 0, startY: 0, endX: 0, endY: 0, startScale: 1, width: 0, height: 0 };
+const EMPTY_GEO = { startX: 0, startY: 0, endX: 0, endY: 0, startScale: 1, width: 0, height: 0 };
 
 function SplitLogo({
   k,
   filter,
   className,
   style,
-}: {
-  k: number;
-  filter?: string;
-  className?: string;
-  style?: MotionStyle;
 }) {
   return (
     <motion.div
@@ -65,8 +50,8 @@ function SplitLogo({
   );
 }
 
-export function HeroLogo({ anchorRef }: { anchorRef: RefObject<HTMLElement | null> }) {
-  const [geo, setGeo] = useState<Geo>(EMPTY_GEO);
+export function HeroLogo({ anchorRef }) {
+  const [geo, setGeo] = useState(EMPTY_GEO);
   const { scrollY } = useScroll();
   const progress = useMotionValue(0);
 
@@ -121,11 +106,11 @@ export function HeroLogo({ anchorRef }: { anchorRef: RefObject<HTMLElement | nul
   useEffect(() => {
     let target = scrollY.get() > SCROLL_THRESHOLD ? 1 : 0;
     let introDone = target === 1;
-    let animation: ReturnType<typeof animate> | undefined;
+    let animation;
 
     progress.set(target);
 
-    const update = (y: number) => {
+    const update = (y) => {
       const next = y > SCROLL_THRESHOLD ? 1 : 0;
       if (next === target) return;
 
@@ -161,7 +146,7 @@ export function HeroLogo({ anchorRef }: { anchorRef: RefObject<HTMLElement | nul
   const x = useTransform(progress, (p) => geo.startX + (geo.endX - geo.startX) * easeX(p));
   const y = useTransform(progress, (p) => geo.startY + (geo.endY - geo.startY) * easeY(p));
   const scale = useTransform(progress, (p) => 1 + (1 / geo.startScale - 1) * easeY(p));
-  const opacity = useTransform([progress, menuOpen], ([p, open]: number[]) => (open > 0 || p >= 0.995 ? 0 : 1));
+  const opacity = useTransform([progress, menuOpen], ([p, open]) => (open > 0 || p >= 0.995 ? 0 : 1));
   const backdropOpacity = useTransform(progress, [0.55, 0.95], [0, 1]);
   const whiteOpacity = useTransform(progress, [0.45, 0.9], [1, 0]);
   const navyOpacity = useTransform(progress, [0.45, 0.9], [0, 1]);

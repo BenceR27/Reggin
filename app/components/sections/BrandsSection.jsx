@@ -43,7 +43,7 @@ const BRANDS = [
   { slug: "volvo",         name: "Volvo" },
 ];
 
-function Item({ slug, name, hidden }: { slug: string; name: string; hidden?: boolean }) {
+function Item({ slug, name, hidden }) {
   return (
     <li className={`brand-item${SILHOUETTE.has(slug) ? " brand-silhouette" : ""}`} aria-hidden={hidden || undefined}>
       <img
@@ -63,7 +63,7 @@ function Item({ slug, name, hidden }: { slug: string; name: string; hidden?: boo
 const LOOP_SECONDS = 70;
 
 export function BrandsSection() {
-  const track = useRef<HTMLDivElement>(null);
+  const track = useRef(null);
   const offset = useRef(0);
   const velocity = useRef(0);
   const hovering = useRef(false);
@@ -76,7 +76,7 @@ export function BrandsSection() {
     if (!el) return;
     let raf = 0;
     let last = performance.now();
-    const tick = (now: number) => {
+    const tick = (now) => {
       const dt = Math.min(64, now - last) / 1000;
       last = now;
       const half = el.scrollWidth / 2;
@@ -97,14 +97,14 @@ export function BrandsSection() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (e) => {
     dragging.current = true;
     velocity.current = 0;
     lastX.current = e.clientX;
     lastT.current = performance.now();
     e.currentTarget.setPointerCapture(e.pointerId);
   };
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (e) => {
     if (!dragging.current) return;
     const now = performance.now();
     const dx = e.clientX - lastX.current;
@@ -117,7 +117,7 @@ export function BrandsSection() {
     dragging.current = false;
     if (performance.now() - lastT.current > 80) velocity.current = 0;
   };
-  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+  const onWheel = (e) => {
     const d = e.deltaX || (e.shiftKey ? e.deltaY : 0);
     if (d) offset.current += d;
   };

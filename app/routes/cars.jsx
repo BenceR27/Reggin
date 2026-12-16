@@ -1,14 +1,12 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { AnimatePresence } from "framer-motion";
-import type { Route } from "./+types/cars";
 import { Page } from "../components/layout";
 import { CarCard } from "../components/sections/FeaturedCarsSection";
 import { BrandLogo } from "../components/sections/BrandLogo";
 import { PriceFilter } from "../components/sections/PriceFilter";
 import { fetchCars } from "../lib/api";
 import {
-  type Car,
   BRANDS,
   FUELS,
   ALL_BRANDS,
@@ -19,7 +17,7 @@ import {
 
 const PAGE_SIZE = 6;
 
-export function meta({}: Route.MetaArgs) {
+export function meta({}) {
   return [
     { title: "Autóink - Reggin" },
     { name: "description", content: "Böngéssze teljes autókínálatunkat." },
@@ -34,14 +32,6 @@ function FilterGroup({
   collapseAfter,
   logos,
   counts,
-}: {
-  title: string;
-  options: string[];
-  value: string;
-  onChange: (v: string) => void;
-  collapseAfter?: number;
-  logos?: boolean;
-  counts?: Record<string, number>;
 }) {
   const [expanded, setExpanded] = useState(false);
   const collapsible = collapseAfter !== undefined && options.length > collapseAfter;
@@ -100,10 +90,6 @@ function Pagination({
   page,
   pages,
   onPage,
-}: {
-  page: number;
-  pages: number;
-  onPage: (p: number) => void;
 }) {
   const btn =
     "min-w-10 h-10 px-3 rounded-lg border text-sm font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default";
@@ -145,12 +131,12 @@ export async function clientLoader() {
   return { cars: await fetchCars() };
 }
 
-export default function Cars({ loaderData }: Route.ComponentProps) {
+export default function Cars({ loaderData }) {
   const CARS = loaderData.cars;
   const [params, setParams] = useSearchParams();
   const brand = params.get("brand") ?? ALL_BRANDS;
   const fuel = params.get("fuel") ?? ALL_FUELS;
-  const parsePrice = (key: string, fallback: number) => {
+  const parsePrice = (key, fallback) => {
     const n = Number(params.get(key));
     return params.get(key) === null || Number.isNaN(n) ? fallback : Math.min(PRICE_MAX, Math.max(PRICE_MIN, n));
   };
@@ -173,8 +159,8 @@ export default function Cars({ loaderData }: Route.ComponentProps) {
     const inPrice = CARS.filter((c) => c.priceM >= minPrice && c.priceM <= maxPrice);
     const brandPool = inPrice.filter((c) => fuel === ALL_FUELS || c.fuel === fuel);
     const fuelPool = inPrice.filter((c) => brand === ALL_BRANDS || c.brand === brand);
-    const tally = (cars: Car[], key: "brand" | "fuel", all: string) => {
-      const out: Record<string, number> = { [all]: cars.length };
+    const tally = (cars, key, all) => {
+      const out = { [all]: cars.length };
       for (const c of cars) out[c[key]] = (out[c[key]] ?? 0) + 1;
       return out;
     };
@@ -188,7 +174,7 @@ export default function Cars({ loaderData }: Route.ComponentProps) {
   const page = Math.min(pages, Math.max(1, Number(params.get("page")) || 1));
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const update = (changes: Record<string, string | null>) => {
+  const update = (changes) => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(changes)) {
       if (v === null) next.delete(k);
@@ -196,13 +182,13 @@ export default function Cars({ loaderData }: Route.ComponentProps) {
     }
     setParams(next, { preventScrollReset: true });
   };
-  const setFilter = (key: string, value: string, all: string) =>
+  const setFilter = (key, value, all) =>
     update({ [key]: value === all ? null : value, page: null });
-  const goToPage = (p: number) => {
+  const goToPage = (p) => {
     update({ page: p === 1 ? null : String(p) });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  const setPrice = (min: number, max: number) =>
+  const setPrice = (min, max) =>
     update({
       minPrice: min <= PRICE_MIN ? null : String(min),
       maxPrice: max >= PRICE_MAX ? null : String(max),

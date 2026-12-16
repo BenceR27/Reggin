@@ -5,7 +5,7 @@ const LOGO_BASE = "/logos";
 // Dark logos that get turned white on the dark theme. All other logos keep their own colors.
 export const SILHOUETTE = new Set(["toyota", "audi", "volkswagen", "cupra", "jaguar", "nissan"]);
 
-const slugify = (brand: string) =>
+const slugify = (brand) =>
   brand
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -13,7 +13,7 @@ const slugify = (brand: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
     
-export function BrandLogo({ brand, size = 24 }: { brand: string; size?: number }) {
+export function BrandLogo({ brand, size = 24 }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
   const slug = slugify(brand);

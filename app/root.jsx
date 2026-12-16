@@ -7,18 +7,16 @@ import {
   ScrollRestoration,
 } from "react-router";
 import { SpeedInsights } from "@vercel/speed-insights/react"
-
-import type { Route } from "./+types/root";
 import "@fontsource-variable/inter/opsz.css";
 import "./app.css";
 import { AuthProvider } from "./lib/auth";
 
-export const links: Route.LinksFunction = () => [
+export const links = () => [
   { rel: "preload", href: "/hero.jpg", as: "image", fetchPriority: "high" },
   { rel: "preload", href: "/regginlogo_nobg.webp", as: "image", fetchPriority: "high" },
 ];
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export function Layout({ children }) {
   return (
     <html lang="hu" suppressHydrationWarning>
       <head>
@@ -50,10 +48,10 @@ export default function App() {
   );
 }
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+export function ErrorBoundary({ error }) {
   let message = "Oops!";
   let details = "An unexpected error occurred.";
-  let stack: string | undefined;
+  let stack;
 
   if (isRouteErrorResponse(error)) {
     message = error.status === 404 ? "404" : "Error";

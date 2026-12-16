@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-import type { Route } from "./+types/home";
 import { Page } from "../components/layout";
 import { HeroSection } from "../components/sections/HeroSection";
 import { fetchCars } from "../lib/api";
@@ -14,7 +13,7 @@ const ContactSection = lazy(() =>
   import("../components/sections/ContactSection").then((m) => ({ default: m.ContactSection })),
 );
 
-export function meta({}: Route.MetaArgs) {
+export function meta({}) {
   return [
     { title: "Reggin - Használtautó-Kereskedés" },
     { name: "description", content: "Megbízható használt autó kereskedés Miskolcon." },
@@ -25,7 +24,7 @@ export async function clientLoader() {
   return { cars: await fetchCars() };
 }
 
-export default function Home({ loaderData }: Route.ComponentProps) {
+export default function Home({ loaderData }) {
   return (
     <Page>
       <HeroSection />

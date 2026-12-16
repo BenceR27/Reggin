@@ -18,7 +18,7 @@ let introPlayed = false;
 
 const SECTION_IDS = NAV_LINKS.filter((l) => l.to.startsWith("/#")).map((l) => l.to.slice(2));
 
-function useActiveSection(enabled: boolean) {
+function useActiveSection(enabled) {
   const [active, setActive] = useState("");
   useEffect(() => {
     if (!enabled) {
@@ -54,7 +54,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const activeSection = useActiveSection(pathname === "/");
-  const isActive = (to: string) => {
+  const isActive = (to) => {
     if (to === "/") return pathname === "/" && activeSection === "";
     if (to.startsWith("/#")) return pathname === "/" && activeSection === to.slice(2);
     return undefined;
