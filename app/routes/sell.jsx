@@ -161,6 +161,11 @@ export default function Sell({ onBack, onHome }) {
     e.preventDefault();
     setErrorMsg("");
 
+    if (!Number(expectedPrice) || Number(expectedPrice) <= 0) {
+      setErrorMsg("Kérlek add meg az elképzelt árat.");
+      return;
+    }
+
     if (!fullName.trim() || !phone.trim() || !email.trim()) {
       setErrorMsg("Kérlek add meg a neved, telefonszámod és e-mail címed.");
       return;
@@ -187,7 +192,7 @@ export default function Sell({ onBack, onHome }) {
           vin: vin || null,
           equipment: equipment.join(", ") || null,
           notes: notes || null,
-          expectedPriceHuf: expectedPrice ? Number(expectedPrice.replace(/\s/g, "")) : null,
+          expectedPriceHuf: Number(expectedPrice),
           city,
           fullName,
           phone,
