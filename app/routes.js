@@ -6,4 +6,6 @@ export default [
   route("belepes", "routes/login.jsx"),
   route("belepes/github", "routes/github-callback.jsx"),
   route("auto-eladas", "routes/sell.jsx"),
+  route("importalas", "routes/import.jsx"),
+  route("tarolas", "routes/storage.jsx"),
 ];

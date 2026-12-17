@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../lib/api";
 
 const brands = [
   "BMW",
@@ -156,7 +157,7 @@ export default function Sell({ onBack, onHome }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -170,7 +171,34 @@ export default function Sell({ onBack, onHome }) {
       return;
     }
 
-    setSellSubmitted(true);
+    try {
+      const res = await fetch(`${API_URL}/listings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          brand,
+          model,
+          year: Number(year),
+          km: Number(km.replace(/\s/g, "")),
+          fuel,
+          transmission,
+          condition,
+          color: color || null,
+          vin: vin || null,
+          equipment: equipment.join(", ") || null,
+          notes: notes || null,
+          expectedPriceHuf: expectedPrice ? Number(expectedPrice.replace(/\s/g, "")) : null,
+          city,
+          fullName,
+          phone,
+          email,
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setSellSubmitted(true);
+    } catch {
+      setErrorMsg("Nem sikerült elküldeni, ellenőrizd az adatokat és próbáld újra.");
+    }
   };
 
   return (
